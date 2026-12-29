@@ -1,0 +1,19 @@
+KiCad footprint credit and license
+
+The footprints (.FP and .MLB files) here made by KIC2ORC come from the KiCad
+libraries, by the KiCad Library Team and community contributors.
+  Source:   https://gitlab.com/kicad/libraries/kicad-footprints
+  License:  Creative Commons CC-BY-SA 4.0
+            https://creativecommons.org/licenses/by-sa/4.0/legalcode
+  KiCad's terms, with their exception for use in designs:
+            https://www.kicad.org/libraries/license/
+
+Changes made: converted to OrCAD PCB386+ format by KIC2ORC. Rounded pads are
+squared, drills are rounded to 0.0001 inch, and some parts are turned, renamed,
+or have notes added. The original KiCad name is on layer ECO 2 of each part.
+
+Boards designed with these footprints need no credit and stay under your own
+terms. If you pass on the footprints themselves as a collection, keep this file
+with them and share them under the same license.
+
+Provided as is, without warranty. KiCad does not endorse this conversion.
