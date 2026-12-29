@@ -6,8 +6,8 @@
 # by 483 designers on GitHub. The nine at the end are for JLCPCB Basic parts
 # (list of December 25, 2026) that the first 100 did not cover.
 #
-# Not covered: MB10S bridge rectifier, MBS package, C2488. No matching KiCad
-# footprint was found.
+# The MB10S bridge rectifier, C2488, is supplied separately as MBS.FP, because
+# KiCad has no matching footprint.
 #
 # TURN makes a part sit the way JLCPCB has it, so nothing has to be added when
 # the board is made. 0 = already right, or not known yet.

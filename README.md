@@ -1,11 +1,12 @@
 # kic2orc
 
-KiCad footprints for **OrCAD PCB386+**, the DOS board layout program.
+**A footprint librarian, viewer and KiCad converter for OrCAD PCB386+**, the DOS board
+layout program.
 
-KiCad has more than 15,000 footprints, all current. PCB386+ has whatever you drew
-yourself. kic2orc finds a part in KiCad's own library, shows it to you, and writes it as
-a PCB386+ part (`.FP`) or a whole library (`.MLB`). It also opens the libraries you
-already have, so you can add to them, compare parts and keep them up to date.
+Open your PCB386+ libraries, see every part, and add, copy, rename, compare or delete
+them. Bring in any of KiCad's 15,000+ footprints that will convert, straight from KiCad's
+own site. Save one part (`.FP`) or a whole library (`.MLB`), and keep the KiCad parts up
+to date without touching the ones you drew yourself.
 
 It is one Python file. It runs on Windows and Linux, and should run on a Mac, though that
 hasn't been tried. PCB386+ itself is not needed to run it.
@@ -46,7 +47,7 @@ Read the ECO 2 notes the first time you use a part. They say what was changed or
 
 | Side | What it is |
 |---|---|
-| **Left** | Where parts come from: KiCad online, a KiCad zip, or another OrCAD library. Only read, never changed |
+| **Left** | Where parts come from: KiCad online, a KiCad zip, or OrCAD parts (an `.MLB` or a single `.FP`). Only read, never changed |
 | **Middle** | The picked part. Green is pad 1. The wheel zooms, and dragging moves it |
 | **Right** | The library you are working on. **Blue** is new, **red** is your own or edited by hand |
 
@@ -71,6 +72,19 @@ would do. The old file is always kept as `.BAK`.
 **Open library...** shows any PCB386+ v203 library, including the ones you drew by hand.
 
 ![An old library](images/old-library.png)
+
+### `.MLB` and `.FP`
+
+An `.MLB` is a library with many parts, and it's what PCB386+ places parts from. An `.FP`
+is one single part, and it has to be put into an `.MLB` before you can use it.
+
+To add an `.FP` to a library:
+
+1. **Open library...** on the right, and open the library it goes in.
+2. **OrCAD parts...** on the left, and pick the `.FP`.
+3. Click the part, then **Add >>**.
+4. **Save library...** over the same file. If it asks, choose **Merge**.
+5. Restart PCB386+.
 
 ### Compare
 
@@ -105,9 +119,13 @@ The turn can be 0, 90, 180 or 270. `VERSION` is the KiCad release to use, and `#
 comment.
 
 The library has the 100 footprints used by the most designers in 1,958 public KiCad
-boards on GitHub, plus the ones needed for the JLCPCB Basic parts as of December 25,
-2026: 109 in all. One Basic part is not covered: the MB10S bridge rectifier (MBS package,
-C2488). No matching KiCad footprint was found.
+boards on GitHub, plus the ones needed for JLCPCB's Basic parts, 109 in all. **Together
+with `MBS.FP`, it covers 100% of the footprints in JLCPCB's Basic parts list as of
+December 25, 2026.**
+
+`MBS.FP` is the MB10S bridge rectifier (C2488). It is a separate file because KiCad has no
+matching footprint, so it was drawn from the manufacturer's datasheet. Pin 1 is plus, pin
+2 is minus, and pins 3 and 4 are AC. [Add it like any other `.FP`](#mlb-and-fp).
 
 ### About the turns
 
@@ -218,5 +236,7 @@ Written by Michael A. Solis and Claude (Anthropic).
 Team and its contributors, under CC-BY-SA 4.0 with an exception for use in designs. Boards
 you design with them need no credit. If you pass on a library made here, keep
 `KICADLIC.TXT` with it. KiCad does not endorse this program.
+
+`MBS.FP` is not from KiCad. It was drawn for this project.
 
 OrCAD is a trademark of its owner. This project is not connected with it.

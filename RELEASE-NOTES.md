@@ -1,5 +1,14 @@
 # Release notes
 
+## 1.0.2, December 28, 2026
+
+- Adds `MBS.FP`, the MB10S bridge rectifier. With it, 100% of the footprints in JLCPCB's
+  Basic parts list as of December 25, 2026 are covered.
+- The **OrCAD library...** button on the left is now **OrCAD parts...**, because it opens a
+  single `.FP` as well as a library.
+- New description: a footprint librarian, viewer and KiCad converter.
+- The README explains `.MLB` and `.FP`, and how to add an `.FP` to a library.
+
 ## 1.0.1, December 27, 2026
 
 First public release.
@@ -11,7 +20,7 @@ First public release.
 - Saving over a library asks whether to merge or overwrite, and says first what each would
   do. The old one is kept as `.BAK`.
 - Comes with `TOP100.TXT`, a list of 109 parts: the 100 most used, plus the JLCPCB
-  Basic parts they missed, except the MB10S bridge rectifier.
+  Basic parts they missed.
 
 ### Tested
 

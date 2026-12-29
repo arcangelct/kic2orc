@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# KIC2ORC 1.0.1 - KiCad footprints for OrCAD PCB386+
+# KIC2ORC 1.0.2 - footprint librarian, viewer and KiCad converter for OrCAD PCB386+
 # Copyright (C) 2026 Michael A. Solis
 # Written by Michael A. Solis and Claude (Anthropic).
 #
@@ -9,7 +9,7 @@
 # version. It comes WITHOUT ANY WARRANTY. See COPYING.TXT.
 #
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""KIC2ORC 1.0.1 - KiCad footprint to OrCAD PCB386+ (v203) module file converter.
+"""KIC2ORC 1.0.2 - footprint librarian, viewer and KiCad converter for OrCAD PCB386+ (v203).
 
 Footprints are looked up on KiCad's own site as you ask for them. Nothing else to download.
 
@@ -799,8 +799,9 @@ def build(text, name, today, turn, extra, origin, version, shop=None, kid=''):
     top = tool(S1, 8000) + tool(SZ, 10000) + tool(SS, 20000) + shop.drill_list(list(struct.unpack('<%dI' % (len(shop.drill)//4), shop.drill))) + tool(CY, 1000) + (tool(ZB, 10000) if keep else b'')
     return shop.file('Module', top + shop.tool_records() + shop.stack_records() + module), notes, drills, low
 
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 HISTORY = [                                                 # newest first
+    ('Version 1.0.2', '2026-12-28', 'The OrCAD library... button on the left is now called OrCAD parts..., because it opens a single .FP part as well as a library.'),
     ('Version 1.0.1', '2026-12-27', 'Saving over a library that is already there asks whether to merge or overwrite, and says first what each would do.'),
     ('Version 1.0.0', '2026-12-27', 'First release. Refuses a few rare KiCad pads and shapes that came out wrong before. Reads lists saved any way Notepad does. Opens a library without the internet. Plain words instead of Python errors. Never replaces a part file unless told to.'),
     ('Test version 19', '2026-12-27', 'The picture is centered and sized on the body of the part: its pads and outline. Lettering and stray marks no longer push it off center. Compare lines up the two centers, and the two bodies together set the picture.'),
@@ -1501,7 +1502,7 @@ def window(lib=None, version=None, outdir=None, listfile=None, libfile=None):
 
     # left: the source, always read-only
     ttk.Label(left, text='Parts from (read only):').pack(anchor='w'); q = ttk.Frame(left); q.pack(fill='x', pady=(2, 6))
-    b_net = ttk.Button(q, text='KiCad online', width=12); b_zip = ttk.Button(q, text='KiCad zip...', width=12); b_orc = ttk.Button(q, text='OrCAD library...', width=15)
+    b_net = ttk.Button(q, text='KiCad online', width=12); b_zip = ttk.Button(q, text='KiCad zip...', width=12); b_orc = ttk.Button(q, text='OrCAD parts...', width=15)
     for b in (b_net, b_zip, b_orc): b.pack(**half)
     hint = tk.StringVar(); ttk.Label(left, textvariable=hint).pack(anchor='w')
     def search_box(parent, var, pad):
@@ -1824,7 +1825,7 @@ def window(lib=None, version=None, outdir=None, listfile=None, libfile=None):
         k = sum(1 for r in w.rows if r.kid); n = sum(1 for r in w.rows if r.state); on(b_lib, w.rows and idle and (n or w.lib)); on(b_list, k and idle); on(b_up, w.lib and k and idle and w.src)
         b_only.configure(text='Show all' if w.only else 'Show changes (%d)' % n if n else 'Show changes'); on(b_only, n or w.only); on(b_clear, idle and (w.rows or w.lib or pick.get()))
         for b in (b_mlb, b_open, b_zip, b_net, b_orc): on(b, idle)
-        for b, t, x in ((b_net, 'KiCad online', not w.orc and not w.zip), (b_zip, 'KiCad zip...', not w.orc and w.zip), (b_orc, 'OrCAD library...', w.orc)): b.configure(text=('\u25cf ' if x else '') + t)
+        for b, t, x in ((b_net, 'KiCad online', not w.orc and not w.zip), (b_zip, 'KiCad zip...', not w.orc and w.zip), (b_orc, 'OrCAD parts...', w.orc)): b.configure(text=('\u25cf ' if x else '') + t)
         a, b = sum(1 for r in w.rows if not r.kid and r.note != EDITED), sum(1 for r in w.rows if not r.kid and r.note == EDITED)
         have.set('%s: %s%s%s' % (os.path.basename(w.path) if w.lib else 'New library', 'no parts yet' if not w.rows else '%d part%s' % (len(w.rows), '' if len(w.rows) == 1 else 's'), (', %d your own' % a if a else '') + (', %d edited' % b if b else ''), ', %d shown' % w.few if w.few is not None else ''))
 
@@ -2170,7 +2171,7 @@ def window(lib=None, version=None, outdir=None, listfile=None, libfile=None):
         else: buttons()
     def use_orc():
         if w.busy: return
-        p = open_file('Take parts from an OrCAD library', [('OrCAD library or part', '*.MLB *.mlb *.FP *.fp')], 'lib')
+        p = open_file('Take parts from an OrCAD library or a single .FP', [('OrCAD library or part', '*.MLB *.mlb *.FP *.fp')], 'lib')
         if p: load_orc(p)
         else: buttons()
     def load_orc(p):
